@@ -30,11 +30,11 @@ export class Mojang {
     this.extra = extra ? JSON.parse(extra) : [];
   }
   async keys(fresh) {
-    this.known ??= (await this.storage.get('mojang')) ?? { at: 0, keys: [] };
+    this.known ??= (await this.storage.get('schluessel')) ?? { at: 0, keys: [] };
     const age = Date.now() - this.known.at;
     if (age > TAG || fresh && age > 600_000) {
       try {
-        const answer = await fetch(MOJANG, { signal: AbortSignal.timeout(5000) });
+        const answer = await fetch(MOJANG, { headers: { 'User-Agent': 'fem-client-server/1.0', Accept: 'application/json' }, signal: AbortSignal.timeout(5000) });
         if (!answer.ok) throw new Error(`Antwort ${answer.status}`);
         const keys = (await answer.json()).playerCertificateKeys.map((one) => one.publicKey);
         if (!keys.length) throw new Error('Liste leer');
@@ -42,9 +42,9 @@ export class Mojang {
       } catch (e) {
         console.warn('Mojangs Schlüssel nicht geladen:', e.message);
         // In zehn Minuten der nächste Versuch.
-        this.known = { at: Date.now() - TAG + 600_000, keys: this.known.keys };
+        this.known = { at: Date.now() - TAG + 600_000, keys: this.known.keys, fehler: e.message };
       }
-      await this.storage.put('mojang', this.known);
+      await this.storage.put('schluessel', this.known);
     }
     return [...new Set([...this.known.keys, ...RESERVE, ...this.extra])];
   }

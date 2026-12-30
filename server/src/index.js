@@ -46,7 +46,8 @@ export class Raum extends DurableObject {
   /** Nur ob alles läuft, nichts über Spieler. mojang: Kamen die Schlüssel frisch von Mojang oder aus der Reserve? */
   async status() {
     await this.mojang.keys();
-    return { laeuft: true, mojang: this.mojang.known.keys.length > 0 ? 'frisch' : 'reserve' };
+    const { keys, fehler = null } = this.mojang.known;
+    return { laeuft: true, mojang: keys.length > 0 ? 'frisch' : 'reserve', fehler };
   }
 
   know(ws, info) {

@@ -149,5 +149,5 @@ test('nach dem Schlafen ist alles noch da', async () => {
 
 test('Status verrät nichts über Spieler', async () => {
   const status = await (await fetch(new URL('/status', url))).json();
-  assert.deepEqual(Object.keys(status), ['laeuft', 'mojang']);
+  assert.deepEqual(Object.keys(status), ['laeuft', 'mojang', 'fehler']);
 });
