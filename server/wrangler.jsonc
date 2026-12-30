@@ -1,0 +1,10 @@
+{
+  "name": "fem-client-server",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "durable_objects": { "bindings": [{ "name": "RAUM", "class_name": "Raum" }] },
+  // SQLite ist im kostenlosen Tarif die einzige erlaubte Art.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Raum"] }],
+  "observability": { "enabled": false }
+}
