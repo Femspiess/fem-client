@@ -1,6 +1,8 @@
 // Prüft, ob jemand wirklich Besitzer des Minecraft-Kontos ist, ohne je einen Token zu sehen.
 // Das Spiel holt sich bei Mojang ein Schlüsselpaar für den signierten Chat. Mojang unterschreibt darin Konto, Ablauf und öffentlichen Schlüssel.
 // Wer damit unsere Zufallszahl unterschreibt, hat das Konto.
+import RESERVE from './schluessel.js';
+
 const MOJANG = 'https://api.minecraftservices.com/publickeys';
 const TAG = 24 * 3600_000;
 
@@ -44,7 +46,7 @@ export class Mojang {
       }
       await this.storage.put('mojang', this.known);
     }
-    return [...this.known.keys, ...this.extra];
+    return [...new Set([...this.known.keys, ...RESERVE, ...this.extra])];
   }
   async signed(data, signature) {
     for (const fresh of [false, true]) {

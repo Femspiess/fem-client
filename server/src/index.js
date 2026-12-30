@@ -14,12 +14,15 @@ const NAHE = 80;
 const FREUNDE = 200;
 const JAHR = 365 * 24 * 3600_000;
 
+const raum = (env) => env.RAUM.get(env.RAUM.idFromName('alle'), { locationHint: 'weur' });
+
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
+    if (pathname === '/status') return Response.json(await raum(env).status());
     if (pathname !== '/verbinden') return new Response('Fem-client\n', { status: pathname === '/' ? 200 : 404 });
     if (request.headers.get('Upgrade') !== 'websocket') return new Response('WebSocket erwartet\n', { status: 426 });
-    return env.RAUM.get(env.RAUM.idFromName('alle'), { locationHint: 'weur' }).fetch(request);
+    return raum(env).fetch(request);
   },
 };
 
@@ -38,6 +41,12 @@ export class Raum extends DurableObject {
     this.info = new Map();
     this.pace = new WeakMap();
     for (const ws of ctx.getWebSockets()) this.know(ws, ws.deserializeAttachment());
+  }
+
+  /** Nur ob alles läuft, nichts über Spieler. mojang: Kamen die Schlüssel frisch von Mojang oder aus der Reserve? */
+  async status() {
+    await this.mojang.keys();
+    return { laeuft: true, mojang: this.mojang.known.keys.length > 0 ? 'frisch' : 'reserve' };
   }
 
   know(ws, info) {

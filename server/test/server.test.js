@@ -146,3 +146,8 @@ test('nach dem Schlafen ist alles noch da', async () => {
   a.send({ t: 'freunde', an: true, ort: 'einzel', v: '1.21.11' });
   assert.equal((await b.next('stand')).ort, 'einzel');
 });
+
+test('Status verrät nichts über Spieler', async () => {
+  const status = await (await fetch(new URL('/status', url))).json();
+  assert.deepEqual(Object.keys(status), ['laeuft', 'mojang']);
+});

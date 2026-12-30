@@ -23,7 +23,7 @@ Danach spielt Cloudflare jede Änderung in diesem Ordner von selbst ein. Schlüs
 
 Der Spieler unterschreibt ein Zufallswort mit dem Chat-Schlüssel, den Minecraft für das Konto von Mojang bekommt. Der Server prüft beide Unterschriften mit Mojangs öffentlichen Schlüsseln. Zugangsdaten von Microsoft oder Minecraft kommen nie hier an.
 
-Sollte Mojang die öffentlichen Schlüssel einmal nicht an Cloudflare ausliefern, nimmt der Server sie aus der Variablen `SCHLUESSEL`: eine JSON-Liste mit den Schlüsseln aus `playerCertificateKeys` von `https://api.minecraftservices.com/publickeys`.
+Liefert Mojang die öffentlichen Schlüssel nicht an Cloudflare aus, gelten die aus `src/schluessel.js`. Ob das so ist, zeigt `/status`. Weitere Schlüssel nimmt der Server aus der Variablen `SCHLUESSEL`: eine JSON-Liste mit den Schlüsseln aus `playerCertificateKeys` von `https://api.minecraftservices.com/publickeys`.
 
 ## Ausprobieren
 
